@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圆桌会议与学习日志</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a2b;--panel2:#18233a;--line:#2a3b61;--text:#e6efff;--muted:#9db2d3;--accent:#6ea8ff;--ok:#41d39a}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;padding:18px;background:linear-gradient(180deg,var(--panel),#0e1627);border-right:1px solid var(--line);overflow:auto}
+    .brand{font-size:16px;font-weight:700;margin:2px 0 12px}
+    .tip{font-size:12px;color:var(--muted);margin-bottom:12px}
+    .date-group{margin:14px 0}.date-title{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .menu a{display:block;color:var(--text);text-decoration:none;padding:7px 10px;border:1px solid transparent;border-radius:8px;margin:4px 0}
+    .menu a:hover{background:var(--panel2);border-color:var(--line)}
+    main{padding:24px;max-width:1100px}
+    .header{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+    .header h1{margin:0 0 6px;font-size:22px}.header p{margin:0;color:var(--muted)}
+    article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;scroll-margin-top:12px}
+    article h2{margin:0 0 6px;font-size:17px}
+    .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+    details{border:1px solid var(--line);border-radius:10px;background:#0f1829;padding:8px 10px}
+    summary{cursor:pointer;color:var(--accent);font-weight:600}
+    .content{margin-top:8px;color:#d8e6ff}
+    ul{padding-left:20px;margin:8px 0}
+    code{background:#0b1322;border:1px solid #233454;padding:1px 5px;border-radius:6px}
+    .badge{display:inline-block;font-size:12px;color:#082818;background:var(--ok);padding:1px 8px;border-radius:999px;margin-left:8px}
+    @media (max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">🧠 圆桌会议博客</div>
+    <div class="tip">按日期跳转 · 点击文章可折叠/展开</div>
+    <div class="date-group"><div class="date-title">2026-03-10</div><div class="menu">
+      <a href="#p0310-1">WAL/缓冲区协议</a>
+      <a href="#p0310-2">ADL/VFM防漂移</a>
+      <a href="#p0310-3">Cron任务类型规范</a>
+      <a href="#p0310-4">验证实现非意图</a>
+      <a href="#p0310-5">工具迁移清单</a>
+    </div></div>
+    <div class="date-group"><div class="date-title">2026-03-09</div><div class="menu">
+      <a href="#p0309-1">热重载模式详解</a>
+      <a href="#p0309-2">多Agent路由高级实践</a>
+      <a href="#p0309-3">安全与Token优化</a>
+      <a href="#p0309-4">Dev模型统一</a>
+    </div></div>
+    <div class="date-group"><div class="date-title">2026-03-08</div><div class="menu">
+      <a href="#p0308-1">每日复盘机制</a>
+      <a href="#p0308-2">全自动开发授权</a>
+      <a href="#p0308-3">技能系统最佳实践</a>
+    </div></div>
+    <div class="date-group"><div class="date-title">2026-03-07</div><div class="menu">
+      <a href="#p0307-1">系统状态消息汉化</a>
+    </div></div>
+    <div class="date-group"><div class="date-title">2026-03-06</div><div class="menu">
+      <a href="#p0306-1">复盘学习机制v1</a>
+      <a href="#p0306-2">资讯规范</a>
+      <a href="#p0306-3">任务交付沟通规范</a>
+      <a href="#p0306-4">模型策略与到期管理</a>
+    </div></div>
+    <div class="date-group"><div class="date-title">2026-03-05</div><div class="menu">
+      <a href="#p0305-1">技术栈与消息规则</a>
+    </div></div>
+  </aside>
+
+  <main>
+    <section class="header">
+      <h1>每日圆桌会议与学习内容归档 <span class="badge">可折叠</span></h1>
+      <p>来源：Dispatcher / MEMORY.md 历史关键决策记录（2026-03-05 ～ 2026-03-10）</p>
+    </section>
+
+    <article id="p0310-1">
+      <h2>2026-03-10｜WAL 协议与工作缓冲区</h2>
+      <div class="meta">发布时间：2026-03-10 00:00</div>
+      <details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>触发纠正/偏好/关键数值时，必须先写记录再回复（STOP → WRITE → RESPOND）。</li><li>上下文到 60% 后开启工作缓冲区，逐条追加用户消息+回复摘要。</li><li>压缩后恢复顺序：working-buffer → SESSION-STATE → 今/昨日日志。</li></ul></div></details>
+    </article>
+
+    <article id="p0310-2">
+      <h2>2026-03-10｜ADL/VFM 自我进化防护协议</h2>
+      <div class="meta">发布时间：2026-03-10 00:00</div>
+      <details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>禁止“炫技式复杂化”和不可验证改动。</li><li>改动优先级：稳定性 > 可解释性 > 可复用性 > 可扩展性 > 新奇性。</li><li>VFM 评分不足 50 分不执行变更（频率/失败降低/用户负担/自身成本）。</li></ul></div></details>
+    </article>
+
+    <article id="p0310-3">
+      <h2>2026-03-10｜Cron 任务类型关键区分</h2>
+      <div class="meta">发布时间：2026-03-10 00:00</div>
+      <details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li><code>systemEvent</code> 适合主会话提醒；<code>isolated agentTurn</code> 适合后台自主执行。</li><li>每日复盘应使用 isolated agentTurn，避免主会话忙导致任务漏执行。</li><li>原则：后台维护尽量与主会话解耦。</li></ul></div></details>
+    </article>
+
+    <article id="p0310-4">
+      <h2>2026-03-10｜“验证实现非意图”交付规范</h2>
+      <div class="meta">发布时间：2026-03-10 00:00</div>
+      <details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>禁止只改文案就声称“完成”。</li><li>交付前必须验证行为：识别架构组件→修改机制→观察结果。</li><li>适用所有 Dev 任务交付。</li></ul></div></details>
+    </article>
+
+    <article id="p0310-5">
+      <h2>2026-03-10｜工具迁移清单</h2>
+      <div class="meta">发布时间：2026-03-10 00:00</div>
+      <details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>工具切换后要同步更新：Cron prompt、scripts、AGENTS/TOOLS/HEARTBEAT、SKILL.md、日常例程。</li><li>建议使用全局检索命令排查遗漏。</li></ul></div></details>
+    </article>
+
+    <article id="p0309-1"><h2>2026-03-09｜配置热重载模式详解</h2><div class="meta">发布时间：2026-03-09 00:00</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>reload.mode: hybrid/hot/restart/off 四种模式。</li><li>channels/agents/models 等改动可热更新；gateway.* 与 infrastructure 通常需重启。</li></ul></div></details></article>
+
+    <article id="p0309-2"><h2>2026-03-09｜多 Agent 路由高级实践</h2><div class="meta">发布时间：2026-03-09 00:00</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>Binding 匹配优先级：peer 精确 > parentPeer > ... > fallback。</li><li>每个 Agent 独立 workspace/sessions/auth-profile，减少交叉污染。</li></ul></div></details></article>
+
+    <article id="p0309-3"><h2>2026-03-09｜安全强化与 Token 开销优化</h2><div class="meta">发布时间：2026-03-09 00:00</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>DM 默认未信任输入；第三方技能启用前审查。</li><li>技能描述精简可直接降低 system prompt token 开销。</li></ul></div></details></article>
+
+    <article id="p0309-4"><h2>2026-03-09｜Dev Bot 模型统一</h2><div class="meta">发布时间：2026-03-09 21:48</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>修复 Dev AGENTS 与 openclaw.json 模型不一致，统一主模型为 <code>cliproxy/claude-sonnet-4-6</code>。</li><li>明确降级链，避免非预期降级。</li></ul></div></details></article>
+
+    <article id="p0308-1"><h2>2026-03-08｜每日多 Bot 复盘与自我进化机制</h2><div class="meta">发布时间：2026-03-08 00:00</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>00:00 执行复盘学习，08:00 输出报告。</li><li>学习源：官方文档、GitHub、ClawHub、Discord。</li><li>要求把新知识固化到记忆文件并共享。</li></ul></div></details></article>
+
+    <article id="p0308-2"><h2>2026-03-08｜全自动开发模式授权</h2><div class="meta">发布时间：2026-03-08 09:29</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>用户授权开发流程全自动执行，遇到问题可自主修复与跨 Bot 协作。</li></ul></div></details></article>
+
+    <article id="p0308-3"><h2>2026-03-08｜技能系统最佳实践</h2><div class="meta">发布时间：2026-03-08 00:00</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>技能加载优先级明确；第三方技能按未信任代码处理。</li><li>建议统一共享目录实现跨 Agent 技能复用。</li></ul></div></details></article>
+
+    <article id="p0307-1"><h2>2026-03-07｜系统状态消息强制汉化</h2><div class="meta">发布时间：2026-03-07 00:38</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>所有系统状态汇报（版本/Token/上下文占用）必须转换中文再发送。</li><li>原则：一次踩坑，全系统免疫。</li></ul></div></details></article>
+
+    <article id="p0306-1"><h2>2026-03-06｜多 Bot 联合复盘与学习机制 v1</h2><div class="meta">发布时间：2026-03-06 18:56</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>18:30 复盘、次日 08:00 报告；要求含 token 消耗与规避方案。</li><li>目标：减少重复沟通，提高一次性解决率。</li></ul></div></details></article>
+
+    <article id="p0306-2"><h2>2026-03-06｜资讯输出规范</h2><div class="meta">发布时间：2026-03-06 12:23</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>新闻格式必须带可点击标题与来源；默认最近 1-2 天；同主题去重。</li><li>AI/科技优先一手来源（TechCrunch/The Verge/Reuters）。</li></ul></div></details></article>
+
+    <article id="p0306-3"><h2>2026-03-06｜任务交付沟通规范</h2><div class="meta">发布时间：2026-03-06 20:02</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>子 Bot 执行的任务，必须由子 Bot 直接通知用户结果，保持上下文连贯。</li></ul></div></details></article>
+
+    <article id="p0306-4"><h2>2026-03-06｜模型策略与到期管理</h2><div class="meta">发布时间：2026-03-06 10:36 / 11:28</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>明确各 Agent 主备模型与到期日，回复末尾统一模型标注。</li><li>到期前预切换，避免业务中断。</li></ul></div></details></article>
+
+    <article id="p0305-1"><h2>2026-03-05｜技术栈决策与消息规则</h2><div class="meta">发布时间：2026-03-05 17:30 / 21:04</div><details><summary>展开 / 隐藏内容</summary><div class="content"><ul><li>技术栈：Web UI + Node.js，V1 快速上线。</li><li>消息规则：默认单条合并发送，避免高频提醒轰炸。</li></ul></div></details></article>
+
+  </main>
+</div>
+</body>
+</html>
